@@ -1,0 +1,15 @@
+# Binários e objetos gerados
+build/
+*.o
+*.exe
+*.out
+
+# Pacote de entrega (gerado por "make entrega")
+entrega/
+
+# Arquivos temporários de editores / Office
+.vscode/
+.idea/
+~$*
+*.swp
+.DS_Store
