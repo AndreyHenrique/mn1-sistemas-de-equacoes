@@ -5,6 +5,7 @@
 #   make                -> compila o executável final (estático) em build/sistema
 #   make testes         -> compila e roda TODOS os testes de testes/teste_*.cpp
 #   make teste-jacobi   -> compila e roda só testes/teste_jacobi.cpp (vale p/ qualquer teste_X)
+#   make quadro         -> mostra só o quadro resposta Jacobi x Seidel (dados/casos/)
 #   make entrega        -> gera entrega/trabalho2.zip (apresentação + fontes + executável)
 #   make clean          -> apaga build/
 #
@@ -30,7 +31,7 @@ endif
 
 TESTES := $(patsubst testes/%.cpp,$(BUILD)/%,$(wildcard testes/teste_*.cpp))
 
-.PHONY: all testes clean entrega
+.PHONY: all testes clean entrega quadro
 
 all: $(EXE)
 
@@ -45,6 +46,14 @@ testes: $(TESTES)
 
 teste-%: $(BUILD)/teste_%
 	./$<
+
+# Quadro resposta (David): roda os casos de dados/casos/ com Jacobi e Seidel e
+# mostra só o quadro (sem as verificações). Também grava build/quadro_resposta.md e .csv.
+# -Isrc/comum: contorno enquanto src/convergencia/convergencia.h usar #include "comum.h"
+# (o padrão é "comum/comum.h"); pode ser removido depois que isso for corrigido.
+quadro: CXXFLAGS += -Isrc/comum
+quadro: $(BUILD)/teste_quadro
+	./$< --quadro
 
 $(BUILD):
 	mkdir -p $(BUILD)
