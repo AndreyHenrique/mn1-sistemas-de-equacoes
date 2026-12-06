@@ -58,11 +58,13 @@ make clean
 Na raiz do projeto (os dados são lidos de `dados/`):
 
 ```
-./build/sistema                  menu interativo
-./build/sistema arquivo.txt      resolve o sistema do arquivo
-./build/sistema --calibracao     sistema do enunciado
-./build/sistema --quadro         quadro resposta (grava build/quadro_resposta.md e .csv)
+./build/sistema                                 menu interativo
+./build/sistema dados/casos/c03_b_dobrado.txt   resolve o sistema de um arquivo
+./build/sistema --calibracao                    sistema do enunciado
+./build/sistema --quadro                        quadro resposta (grava build/quadro_resposta.md e .csv)
 ```
+
+O caminho do arquivo precisa existir (o de cima é só um exemplo); o formato está em `dados/README.md`.
 
 ## Regras do código
 
