@@ -15,6 +15,10 @@ Gerado por `testes/teste_quadro.cpp` com os casos de `dados/casos/` (descritos e
 | c07_jacobi_diverge | 3 | 1e-4 | [2 -1 1; 2 2 2; -1 -1 2] | (-0.1; 0.4; -0.5) | - | - | 1000/1000/1000 | 3000 | - | - | - | NAO CONVERGIU |
 | c08_seidel_diverge | 3 | 1e-4 | [1 2 -2; 1 1 1; 2 2 1] | (0.7; 0.2; 0.5) | [-1.0000 -6.0000 4.0000; 1.0000 5.0000 -3.0000; 0.0000 2.0000 -1.0000] | (0.10000; 0.20000; -0.10000) | 3/3/3 | 9 | 0 | 0 | 0.20000 | seguro |
 
+c01_calibracao -- CALIBRACAO (sistema do enunciado): erro d x exato = 5.8e-6   |   erro A^-1 x exata = 1.7e-5   (tol 1e-3)   ->   APROVADA
+
+c02_eps_maior -- CALIBRACAO (sistema do enunciado): erro d x exato = 5.9e-4   |   erro A^-1 x exata = 1.7e-3   (tol 1e-3)   ->   REPROVADA
+
 ### Quadro resposta: Gauss-Seidel
 
 | Caso | n | eps | [A] | {b} | A^-1 | d (cm) | iter/coluna | total | erro A*A^-1 | residuo | max\|di\| | situacao |
@@ -27,6 +31,10 @@ Gerado por `testes/teste_quadro.cpp` com os casos de `dados/casos/` (descritos e
 | c06_n5 | 5 | 1e-4 | [6 -1 0 0 0; -1 6 -1 0 0; 0 -1 6 -1 0; 0 0 -1 6 -1; 0 0 0 -1 6] | (1; 2; 3; 2; 1) | [0.1716 0.0294 0.0050 0.0009 0.0001; 0.0294 0.1766 0.0303 0.0052 0.0009; 0.0051 0.0303 0.1768 0.0303 0.0051; 0.0009 0.0052 0.0303 0.1766 0.0294; 0.0001 0.0009 0.0051 0.0294 0.1716] | (0.24747; 0.48484; 0.66161; 0.48485; 0.24747) | 5/5/5/6/5 | 26 | 8.4e-6 | 4.2e-5 | 0.66161 | DANOS (d3) |
 | c07_jacobi_diverge | 3 | 1e-4 | [2 -1 1; 2 2 2; -1 -1 2] | (-0.1; 0.4; -0.5) | [0.3333 0.0556 -0.2222; -0.3333 0.2778 -0.1111; 0.0000 0.1667 0.3333] | (0.09999; 0.20001; -0.10000) | 15/19/19 | 53 | 3.1e-5 | 1.8e-5 | 0.20001 | seguro |
 | c08_seidel_diverge | 3 | 1e-4 | [1 2 -2; 1 1 1; 2 2 1] | (0.7; 0.2; 0.5) | - | - | 1000/1000/1000 | 3000 | - | - | - | NAO CONVERGIU |
+
+c01_calibracao -- CALIBRACAO (sistema do enunciado): erro d x exato = 2.0e-5   |   erro A^-1 x exata = 2.0e-5   (tol 1e-3)   ->   APROVADA
+
+c02_eps_maior -- CALIBRACAO (sistema do enunciado): erro d x exato = 2.6e-3   |   erro A^-1 x exata = 2.6e-3   (tol 1e-3)   ->   REPROVADA
 
 ### Comparação: Gauss-Jacobi x Gauss-Seidel
 

@@ -131,6 +131,15 @@ Linha resolver(const Caso& caso, Metodo metodo) {
             l.parteCritica = i + 1;
         }
     l.danos = l.maxDeslocamento > LIMITE_CM;
+
+    // calibração: compara com a solução exata quando o sistema é o do enunciado
+    const Calibracao cal = checarCalibracao(e, r, TOL_CALIBRACAO);
+    l.sistemaPadrao = cal.ehSistemaPadrao;
+    if (cal.ehSistemaPadrao) {
+        l.erroDExato = cal.erroDExato;
+        l.erroInversaExata = cal.erroInversaExata;
+        l.calibracaoAprovada = cal.aprovada;
+    }
     return l;
 }
 
@@ -214,6 +223,14 @@ static std::string vetorLinha(const Vetor& v, const char* fmt) {
     std::string s = "(";
     for (std::size_t i = 0; i < v.size(); ++i) s += (i ? "; " : "") + num(v[i], fmt);
     return s + ")";
+}
+
+// Linha da calibração (só no sistema do enunciado), ex.:
+// CALIBRACAO: erro d x exato = 2.6e-5 | erro A^-1 x exata = 1.2e-5 (tol 1e-3) -> APROVADA
+static std::string textoCalibracao(const Linha& l) {
+    return "CALIBRACAO (sistema do enunciado): erro d x exato = " + sci(l.erroDExato) +
+           "   |   erro A^-1 x exata = " + sci(l.erroInversaExata) + "   (tol " +
+           eps(TOL_CALIBRACAO) + ")   ->   " + (l.calibracaoAprovada ? "APROVADA" : "REPROVADA");
 }
 
 static std::vector<std::string> cabecalhoMetodo() {
@@ -350,6 +367,7 @@ static void blocoCaso(std::ostream& out, const Linha& l, std::size_t indice, std
         << sci(l.residuo) << "\n";
     out << recuo << "max |di| = " << num(l.maxDeslocamento, "%.5f") << " cm (d" << l.parteCritica
         << ")   ->   situacao: " << situacao(l) << "\n";
+    if (l.sistemaPadrao) out << recuo << textoCalibracao(l) << "\n";
 }
 
 // Resumo final: uma linha por caso, uma coluna por método
@@ -469,6 +487,9 @@ void exportarMarkdown(std::ostream& out, const Quadro& q) {
     for (std::size_t m = 0; m < q.metodos.size(); ++m) {
         out << "\n### Quadro resposta: " << q.metodos[m] << "\n\n";
         tabelaMarkdown(out, tabelaMetodo(q.linhas[m]));
+        for (std::size_t c = 0; c < q.linhas[m].size(); ++c)
+            if (q.linhas[m][c].sistemaPadrao)
+                out << "\n" << q.linhas[m][c].caso << " -- " << textoCalibracao(q.linhas[m][c]) << "\n";
     }
     if (q.metodos.size() >= 2) {
         out << "\n### Comparação: " << q.metodos[0] << " x " << q.metodos[1] << "\n\n";

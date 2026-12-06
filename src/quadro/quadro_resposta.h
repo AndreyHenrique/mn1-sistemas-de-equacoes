@@ -56,7 +56,17 @@ struct Linha {
     bool        criterioLinhas = false; // A diagonal estritamente dominante
     double      betaMax = 0.0;          // max beta_i (Sassenfeld)
     bool        criterioSassenfeld = false;
+
+    // Calibração (checarCalibracao, do módulo convergencia/): só no sistema padrão
+    bool        sistemaPadrao = false;      // A e b são os do enunciado?
+    double      erroDExato = 0.0;           // max |d - d_exato|
+    double      erroInversaExata = 0.0;     // max |A^-1 - A^-1_exata|
+    bool        calibracaoAprovada = false; // todos os erros <= TOL_CALIBRACAO
 };
+
+// Tolerância da calibração. O critério de parada (eps = 1e-4) mede a variação
+// entre iterações, não o erro real; por isso a tolerância é uma ordem acima.
+const double TOL_CALIBRACAO = 1e-3;
 
 // Quadro completo: linhas agrupadas por método (ordem dos métodos recebidos)
 struct Quadro {

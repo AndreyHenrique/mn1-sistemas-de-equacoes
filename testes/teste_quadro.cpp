@@ -86,6 +86,10 @@ static void testeCalibracao(const std::vector<quadro::Caso>& casos) {
         verificar(l.erroInversa < 1e-3 && l.residuo < 1e-3, nome + "erro de A*A^-1 e residuo pequenos");
         verificar(l.parteCritica == 2 && perto(l.maxDeslocamento, 1.0 / 3, 1e-3), nome + "max|di| = |d2| ~ 0.333");
         verificar(quadro::situacao(l) == "seguro", nome + "seguro (< 0.4 cm)");
+        verificar(l.sistemaPadrao, nome + "reconhecido como sistema do enunciado");
+        verificar(l.calibracaoAprovada && l.erroDExato <= quadro::TOL_CALIBRACAO &&
+                      l.erroInversaExata <= quadro::TOL_CALIBRACAO,
+                  nome + "calibracao APROVADA (d e A^-1 batem com a solucao exata)");
     }
     verificar(j.resultado.iterPorColuna == std::vector<int>({92, 91, 88}), "Jacobi: 92/91/88 iteracoes");
     verificar(s.resultado.iterPorColuna == std::vector<int>({14, 13, 4}), "Seidel: 14/13/4 iteracoes");
@@ -104,9 +108,16 @@ static void testeCasos(const std::vector<quadro::Caso>& casos) {
                       quadro::resolver(*c01, gaussJacobi).totalIteracoes,
                   "eps maior gasta menos iteracoes");
 
+    if (c02) {
+        quadro::Linha l = quadro::resolver(*c02, gaussJacobi);
+        verificar(l.sistemaPadrao && !l.calibracaoAprovada,
+                  "eps = 1e-2 no sistema do enunciado: calibracao REPROVADA (pouca precisao)");
+    }
+
     const quadro::Caso* c03 = acharCaso(casos, "c03_b_dobrado");
     if (c03) {
         quadro::Linha l = quadro::resolver(*c03, gaussSeidel);
+        verificar(!l.sistemaPadrao, "b dobrado nao e o sistema do enunciado (sem calibracao)");
         verificar(l.danos && quadro::situacao(l) == "DANOS (d2)", "b dobrado: d2 ~ 0.667 > 0.4 -> DANOS (d2)");
     }
 
