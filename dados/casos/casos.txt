@@ -1,0 +1,10 @@
+# Casos do quadro resposta (um arquivo por linha, relativo a esta pasta).
+# Formato de cada arquivo: ver dados/README.md
+c01_calibracao.txt
+c02_eps_maior.txt
+c03_b_dobrado.txt
+c04_diagonal_dominante.txt
+c05_n4.txt
+c06_n5.txt
+c07_jacobi_diverge.txt
+c08_seidel_diverge.txt
