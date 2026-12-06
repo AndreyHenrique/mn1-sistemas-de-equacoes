@@ -5,7 +5,7 @@
 #include <iosfwd>
 #include <string>
 
-#include "comum.h"
+#include "comum/comum.h"
 
 // Critérios de convergência 
 
