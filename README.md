@@ -4,41 +4,46 @@ Cálculo de deslocamentos `d = A⁻¹·b`, com a inversa `A⁻¹` obtida coluna 
 (`A·colⱼ = eⱼ`) pelos métodos de **Gauss-Jacobi** e **Gauss-Seidel**.
 Se algum `|dᵢ| > 0,4 cm`, o movimento pode causar danos.
 
-Equipe: Vini (líder), Andrey, Guilherme, Cauã, David, Ismael.
-Divisão de tarefas, ordem de trabalho e ordem da apresentação: [docs/divisao_tarefas.md](docs/divisao_tarefas.md).
+Equipe: 
+* Andrey Henrique de Abreu Carneiro
+* Cauã Nobre Fagundes Moura 
+* Francisco David Vaz de Sousa 
+* Guilherme Monteiro Bessa
+* Ismael Gomes da Silva Lira
+* Vinicius Oliveira Barbosa
 
 ## Estrutura
 
 ```
 Trabalho 2/
-├── Makefile                  build estático, testes e pacote de entrega        (Vini)
+├── Makefile                  build estático, testes e pacote de entrega        
 ├── README.md
 ├── src/
-│   ├── main.cpp              menu principal                                    (Ismael)
+│   ├── main.cpp              menu principal                                    
 │   ├── comum/
-│   │   ├── comum.h           CONTRATO: tipos Entrada/Resultado e assinaturas   (Vini)
-│   │   └── algebra.cpp       multiplica() matriz×vetor e matriz×matriz          (Ismael)
-│   ├── io/                   leitura (teclado/arquivo), validação, impressão  (Ismael)
+│   │   ├── comum.h           CONTRATO: tipos Entrada/Resultado e assinaturas   
+│   │   └── algebra.cpp       multiplica() matriz×vetor e matriz×matriz        
+│   ├── io/                   leitura (teclado/arquivo), validação, impressão  
 │   ├── metodos/
-│   │   ├── metodos_iterativos.*  infraestrutura comum Jacobi/Seidel            (Andrey)
-│   │   ├── gauss_jacobi.*        Gauss-Jacobi                                  (Andrey)
-│   │   └── gauss_seidel.*        Gauss-Seidel                                  (Guilherme)
-│   ├── convergencia/         critério das linhas, Sassenfeld, A·A⁻¹≈I, resíduo (Cauã)
-│   ├── quadro/               quadro resposta Jacobi × Seidel                   (David)
-│   └── analise/              diagnóstico |dᵢ| > 0,4 cm                         (Vini)
-├── testes/                   um teste_<modulo>.cpp por módulo                  (cada um o seu)
-├── dados/                    arquivos de entrada (.txt)
+│   │   ├── metodos_iterativos.*  infraestrutura comum Jacobi/Seidel            
+│   │   ├── gauss_jacobi.*        Gauss-Jacobi                                  
+│   │   └── gauss_seidel.*        Gauss-Seidel                                  
+│   ├── convergencia/         critério das linhas, Sassenfeld, A·A⁻¹≈I, resíduo 
+│   ├── quadro/               quadro resposta Jacobi × Seidel                   
+│   └── analise/              diagnóstico |dᵢ| > 0,4 cm                         
+├── testes/                   um teste_<modulo>.cpp por módulo                  
+├── dados/                    arquivos de entrada
 │   ├── calibracao.txt        matriz padrão do enunciado
-│   └── casos/                casos variados para o quadro resposta             (David)
+│   └── casos/                casos variados para o quadro resposta             
 ├── apresentacao/
-│   ├── template/             modelo único de slides                            (Guilherme)
-│   ├── partes/               slides de cada um                                 (cada um o seu)
-│   └── final/                apresentação montada                              (Vini)
+│   ├── template/             modelo único de slides                            
+│   ├── partes/               slides de cada um                                 
+│   └── final/                apresentação montada                              
 ├── docs/
 │   ├── enunciado/            PDF do trabalho
 │   └── divisao_tarefas.md
-├── build/                    gerado pelo make (não versionar)
-└── entrega/                  .zip final gerado por "make entrega" (não versionar)
+├── build/                    gerado pelo make
+└── entrega/                  .zip final gerado por "make entrega"
 ```
 
 ## Como compilar
