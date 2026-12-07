@@ -68,24 +68,3 @@ Na raiz do projeto (os dados são lidos de `dados/`):
 ./build/sistema --calibracao                    sistema do enunciado
 ./build/sistema --quadro                        quadro resposta (grava build/quadro_resposta.md e .csv)
 ```
-
-O caminho do arquivo precisa existir (o de cima é só um exemplo); o formato está em `dados/README.md`.
-
-## Regras do código
-
-1. **Não altere `src/comum/comum.h` sem combinar com o Vini.** Ele é o contrato entre os módulos.
-2. Includes sempre a partir de `src/`: `#include "comum/comum.h"`, `#include "metodos/gauss_jacobi.h"`.
-3. Cada módulo tem um `.h` (o que os outros podem usar) e um `.cpp` (implementação),
-   e funções internas ficam num `namespace` próprio (`jacobi::`, `seidel::`, `convergencia::`, ...).
-4. Só a biblioteca padrão do C++11, nada de bibliotecas externas (o executável precisa ser estático).
-5. Cada pessoa cria `testes/teste_<modulo>.cpp`, com um `main` que devolve 0 se tudo passar.
-   O Makefile acha o teste sozinho.
-6. Antes de entregar a sua parte ao Vini, rode `make testes` e confira que tudo passa.
-
-## Calibração esperada (ε = 10⁻⁴)
-
-| | Gauss-Jacobi | Gauss-Seidel |
-|---|---|---|
-| d | (−0,02941; 0,33333; 0,14706) | (−0,02941; 0,33333; 0,14706) |
-| iterações por coluna | 92 / 91 / 88 | 14 / 13 / 4 |
-| max \|dᵢ\| | 0,333 cm < 0,4 cm → sem danos | idem |
