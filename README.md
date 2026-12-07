@@ -48,13 +48,13 @@ Trabalho 2/
 
 ## Como compilar
 
-No Windows (MinGW) troque `make` por `mingw32-make`.
+No Linux ou no WSL. Se faltar o compilador: `sudo apt install build-essential zip unzip`.
 
 ```
 make                 # executável final em build/sistema (estático)
 make testes          # roda todos os testes de testes/
-make teste-jacobi    # roda só um teste (teste-seidel, teste-convergencia, ...)
-make entrega         # gera entrega/trabalho2.zip  (Linux, precisa do zip)
+make teste-jacobi    # roda só um teste (teste-seidel, teste-quadro, ...)
+make entrega         # gera entrega/trabalho2.zip
 make clean
 ```
 
@@ -67,4 +67,15 @@ Na raiz do projeto (os dados são lidos de `dados/`):
 ./build/sistema dados/casos/c03_b_dobrado.txt   resolve o sistema de um arquivo
 ./build/sistema --calibracao                    sistema do enunciado
 ./build/sistema --quadro                        quadro resposta (grava build/quadro_resposta.md e .csv)
+```
+
+### Pacote de entrega
+
+O `entrega/trabalho2.zip` já traz o executável compilado para Linux x86_64:
+
+```
+unzip trabalho2.zip
+cd trabalho2
+chmod +x sistema
+./sistema
 ```
