@@ -1,6 +1,6 @@
 # dados — Arquivos de entrada
 
-Formato proposto (o Ismael confirma ao fazer a leitura):
+Formato (aceita vírgula ou ponto decimal):
 
 ```
 n

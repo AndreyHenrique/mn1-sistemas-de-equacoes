@@ -53,9 +53,18 @@ make entrega         # gera entrega/trabalho2.zip  (Linux, precisa do zip)
 make clean
 ```
 
-O `make` só gera o executável final depois que o `src/main.cpp` existir.
-Os testes já funcionam: enquanto `src/comum/algebra.cpp` não existir, eles usam
-`testes/stub_multiplica.cpp` no lugar.
+## Como executar
+
+Na raiz do projeto (os dados são lidos de `dados/`):
+
+```
+./build/sistema                                 menu interativo
+./build/sistema dados/casos/c03_b_dobrado.txt   resolve o sistema de um arquivo
+./build/sistema --calibracao                    sistema do enunciado
+./build/sistema --quadro                        quadro resposta (grava build/quadro_resposta.md e .csv)
+```
+
+O caminho do arquivo precisa existir (o de cima é só um exemplo); o formato está em `dados/README.md`.
 
 ## Regras do código
 
